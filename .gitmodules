@@ -1,0 +1,3 @@
+[submodule "fc_sdk"]
+	path = fc_sdk
+	url = https://github.com/locnv4025/fc_sdk.git
