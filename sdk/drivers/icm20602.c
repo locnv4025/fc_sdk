@@ -2,7 +2,8 @@
  * icm20602.c — xem icm20602.h
  */
 #include "icm20602.h"
-#include "sm_hal_sys.h"
+#include "sm_hal_system.h"
+#include "sm_hal_delay.h"
 
 #define REG_SMPLRT_DIV      0x19
 #define REG_CONFIG          0x1A
@@ -29,7 +30,7 @@ static int32_t reg_write(icm20602_t *dev, uint8_t reg, uint8_t val)
 {
     const uint8_t tx[2] = { (uint8_t)(reg & 0x7Fu), val };
     const int32_t r = sm_hal_spi_transfer(dev->spi, tx, NULL, 2u, SPI_TIMEOUT_MS);
-    sm_hal_sys_delay_us(20u);
+    sm_hal_delay_us(20u);
     return r;
 }
 
@@ -64,13 +65,13 @@ int32_t icm20602_init(icm20602_t *dev, sm_hal_spi_t *spi,
     sm_hal_spi_set_speed(spi, ICM20602_SPI_SLOW_HZ);
 
     reg_write(dev, REG_PWR_MGMT_1, 0x80u);          /* device reset */
-    sm_hal_sys_delay_ms(100u);
+    sm_hal_delay_ms(100u);
     reg_write(dev, REG_SIGPATH_RESET, 0x03u);       /* accel + temp path */
-    sm_hal_sys_delay_ms(100u);
+    sm_hal_delay_ms(100u);
     reg_write(dev, REG_USER_CTRL, 0x10u);           /* giữ như V1 */
     reg_write(dev, REG_PWR_MGMT_1, 0x01u);          /* clock PLL */
     reg_write(dev, REG_PWR_MGMT_2, 0x00u);          /* bật mọi trục */
-    sm_hal_sys_delay_ms(20u);
+    sm_hal_delay_ms(20u);
 
     uint8_t who = 0u;
     if (reg_read(dev, REG_WHO_AM_I, &who) != SM_OK || who != ICM20602_WHOAMI) {
@@ -84,7 +85,7 @@ int32_t icm20602_init(icm20602_t *dev, sm_hal_spi_t *spi,
         write_verify(dev, REG_ACCEL_CONFIG2, (uint8_t)(accel_dlpf_cfg & 0x07u)) != SM_OK) {
         return SM_ERR;
     }
-    sm_hal_sys_delay_ms(20u);
+    sm_hal_delay_ms(20u);
 
     dev->fast_ok = (sm_hal_spi_set_speed(spi, ICM20602_SPI_FAST_HZ) == SM_OK);
     return SM_OK;

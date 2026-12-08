@@ -3,7 +3,7 @@
  * Dùng cho PPM/PWM receiver.
  *
  * Callback chạy trong ISR, nhận timestamp µs 32-bit đơn điệu (cùng
- * nguồn hoặc cùng tốc độ với sm_hal_sys_get_us). Platform tự mở rộng
+ * nguồn hoặc cùng tốc độ với sm_hal_system_get_us). Platform tự mở rộng
  * counter 16-bit và quy đổi tick -> µs.
  *
  * _handle / _channel tuỳ platform:
