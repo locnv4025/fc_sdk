@@ -1,0 +1,7 @@
+build/
+test/fc_test
+*.o
+*.elf
+*.bin
+*.hex
+*.map
